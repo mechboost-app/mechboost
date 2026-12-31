@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MechBoost: find out what slows your games</title>
+<meta name="description" content="A free Windows app that finds what slows your PC down, fixes it with real Windows settings, and saves the original of everything it changes.">
+<meta property="og:title" content="MechBoost">
+<meta property="og:description" content="Find out what slows your games, fix it, and undo it any time.">
+<meta property="og:image" content="https://mechboost-app.github.io/mechboost/images/card.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg">
+<style>
+:root { --page:#0b0c0e; --panel:#15171b; --edge:#2a2e35; --text:#f3f4f5; --muted:#a9afb9; --accent:#ffc72c; --display:Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",sans-serif; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--text); font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+h1,h2,h3 { font-family:var(--display); font-weight:600; line-height:1.12; margin:0; text-wrap:balance; }
+h1 { font-size:clamp(2.5rem,6vw,4.3rem); }
+h2 { font-size:clamp(1.7rem,3.4vw,2.3rem); }
+h3 { font-size:1.15rem; }
+p { margin:0; max-width:62ch; }
+a { color:var(--accent); }
+:focus-visible { outline:3px solid var(--text); outline-offset:3px; border-radius:6px; }
+header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+.brand { display:flex; align-items:center; gap:12px; font-family:var(--display); font-size:1.2rem; font-weight:600; }
+.brand svg { width:30px; height:26px; }
+header a { text-decoration:none; margin-left:24px; }
+.hero { padding:56px 0 0; }
+.hero p { font-size:1.2rem; color:var(--muted); margin:20px 0 30px; }
+.get { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; }
+.button { display:inline-block; background:var(--accent); color:#17140a; font-weight:700; font-size:1.05rem; text-decoration:none; padding:15px 28px; border-radius:10px; }
+.button:hover { background:#ffd55f; }
+.small { font-size:.92rem; color:var(--muted); }
+figure { margin:0; }
+figure img { display:block; width:100%; height:auto; border:1px solid var(--edge); border-radius:12px; }
+figcaption { color:var(--muted); font-size:.88rem; margin-top:10px; }
+.hero figure { margin-top:52px; }
+section { padding:96px 0 0; }
+.feature { display:grid; grid-template-columns:5fr 7fr; gap:52px; align-items:center; }
+.feature p { color:var(--muted); margin-top:14px; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:0 52px; }
+.pair ul { list-style:none; margin:22px 0 0; padding:0; }
+.pair li { padding:14px 0; border-top:1px solid var(--edge); color:var(--muted); }
+.pair li b { color:var(--text); display:block; }
+ol.steps { margin:26px 0 0; padding:0; list-style:none; counter-reset:n; display:grid; gap:22px; }
+ol.steps li { counter-increment:n; display:grid; grid-template-columns:44px 1fr; }
+ol.steps li::before { content:counter(n); font-family:var(--display); font-size:1.6rem; line-height:1.2; color:var(--accent); }
+ol.steps p, dd { color:var(--muted); }
+dl { margin:20px 0 0; }
+dt { font-weight:600; padding-top:18px; border-top:1px solid var(--edge); }
+dd { margin:4px 0 18px; max-width:70ch; }
+code { font-family:Consolas,"Cascadia Mono",monospace; font-size:.88rem; overflow-wrap:anywhere; color:var(--text); }
+.end { margin-top:96px; padding:44px; background:var(--panel); border-radius:16px; display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between; }
+footer { padding:44px 0 56px; }
+@media (max-width:820px) { .feature,.pair { grid-template-columns:1fr; gap:28px; } .pair { gap:52px; } section { padding-top:72px; } .hero { padding-top:28px; } .end { padding:28px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="brand"><svg viewBox="0 0 40 34" aria-hidden="true"><path fill="#ffc72c" d="M0 34V0h9l11 15L31 0h9v34h-9V14L20 28 9 14v20z"/></svg>MechBoost</span>
+  <nav><a href="#install">How to install</a><a href="https://github.com/mechboost-app/mechboost/issues">Get help</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Find out what slows your games. Then fix it.</h1>
+  <p>MechBoost checks your PC, shows what holds it back, and changes real Windows settings to help. It saves the original of every setting first, so you can put it back.</p>
+  <div class="get">
+    <a class="button" href="MechBoost-Setup.exe" download>Download for Windows</a>
+    <span class="small">Free. Version 1.13.0, 0.8 MB. 64-bit Windows 10 or 11.</span>
+  </div>
+  <figure><img src="images/checkup.png" width="1240" height="760" alt="The Check-up page, listing full memory and low disk space as things to fix, each with a button that helps."><figcaption>Check-up, shown with example results.</figcaption></figure>
+</div>
+
+<section class="feature">
+  <div><h2>68 settings, all explained</h2><p>Each one says what it does before you turn it on. Settings your PC does not support are marked, and the ones with side effects ask first.</p></div>
+  <figure><img src="images/optimize.png" width="1240" height="760" loading="lazy" alt="The Optimizations page, with switches for each Windows setting."></figure>
+</section>
+
+<section class="feature">
+  <div><h2>Clean up without surprises</h2><p>See the exact files before anything is deleted. MechBoost only looks in known cache and temporary folders, never in your documents or game saves.</p></div>
+  <figure><img src="images/cleanup.png" width="1240" height="760" loading="lazy" alt="The clean-up page, listing each location with its size and a button to view the files."></figure>
+</section>
+
+<section>
+  <div class="pair">
+    <div><h2>See if it really helps</h2>
+      <ul>
+        <li><b>FPS test</b>Measures your game with the optimizations on and off, so you see the real difference.</li>
+        <li><b>Ping Guard</b>Holds back Windows downloads while you play, and shows your ping.</li>
+        <li><b>Delay test</b>Measures your mouse, screen and Windows, and shows which part is slowest.</li>
+        <li><b>Low memory warning</b>Tells you before your PC runs out, so you can save your work.</li>
+      </ul></div>
+    <div><h2>What it will not do</h2>
+      <ul>
+        <li><b>Promise more FPS</b>Results depend on your PC and your games. Sometimes the honest answer is no difference.</li>
+        <li><b>Weaken your security</b>It never turns off Windows Defender, the firewall or Windows Update for good.</li>
+        <li><b>Tamper with your games</b>It never changes a game's program or memory. Presets only edit graphics settings, if you choose one, and save the original first.</li>
+        <li><b>Collect your data</b>No account, no ads and no tracking.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="install">
+  <h2>How to install</h2>
+  <ol class="steps">
+    <li><div><h3>Download and open MechBoost-Setup.exe</h3><p>It installs for your Windows account only, so it does not need administrator approval.</p></div></li>
+    <li><div><h3>Windows may show a warning</h3><p>MechBoost is new and does not have a paid signing certificate yet, so Windows may call it an unrecognized app. Only continue if you downloaded it from this page. You never need to turn off your antivirus.</p></div></li>
+    <li><div><h3>Press Check my PC on the Home page</h3><p>It only looks and changes nothing. Then you choose what to fix.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Good to know</h2>
+  <dl>
+    <dt>How do I undo everything?</dt><dd>Open Backups and press Restore all. Do this before you uninstall, because uninstalling does not change Windows settings back. The uninstaller reminds you.</dd>
+    <dt>What does it use the internet for?</dt><dd>Game cover pictures, and the ping, VPN and DNS tests. It sends nothing about you. <a href="privacy.html">More about privacy</a></dd>
+    <dt>Does it need administrator approval?</dt><dd>Only for some things, such as system-wide settings, the FPS test and cleaning Windows' own temporary files. Windows asks you each time.</dd>
+    <dt>Which PCs has it been tested on?</dt><dd>So far on Windows 11. It is built for Windows 10 too, but that has not been tested yet.</dd>
+    <dt>Something went wrong. What now?</dt><dd>In MechBoost, open Settings and press Copy report, then paste it when you ask for help. It leaves out your Windows name.</dd>
+    <dt>How do I check my download?</dt><dd>The SHA-256 of MechBoost-Setup.exe is <code>36abde2210629bab34087b260228e9bfe7d465f0d9e0bc02dba561d35367cd6c</code></dd>
+  </dl>
+</section>
+
+<div class="end"><h2>See what slows your PC</h2><a class="button" href="MechBoost-Setup.exe" download>Download for Windows</a></div>
+</main>
+<footer class="small"><p><a href="privacy.html">Privacy</a></p>MechBoost 1.13.0. The names of games and other companies belong to their owners, who are not connected to MechBoost.</footer>
+</div>
+</body>
+</html>
