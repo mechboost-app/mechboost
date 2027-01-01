@@ -24,7 +24,7 @@ a { color:var(--accent); }
 header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
 .brand { display:flex; align-items:center; gap:12px; font-family:var(--display); font-size:1.2rem; font-weight:600; }
 .brand svg { width:30px; height:26px; }
-header a { text-decoration:none; margin-left:24px; }
+header a { text-decoration:none; margin-left:24px; white-space:nowrap; }
 .hero { padding:56px 0 0; }
 .hero p { font-size:1.2rem; color:var(--muted); margin:20px 0 30px; }
 .get { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; }
@@ -50,16 +50,22 @@ dl { margin:20px 0 0; }
 dt { font-weight:600; padding-top:18px; border-top:1px solid var(--edge); }
 dd { margin:4px 0 18px; max-width:70ch; }
 code { font-family:Consolas,"Cascadia Mono",monospace; font-size:.88rem; overflow-wrap:anywhere; color:var(--text); }
+.keys { display:grid; gap:14px; margin:0; padding:30px; list-style:none; background:var(--panel); border:1px solid var(--edge); border-radius:12px; }
+.keys li { display:grid; grid-template-columns:170px 1fr; gap:20px; align-items:center; }
+.keys li + li { border-top:1px solid var(--edge); padding-top:14px; }
+.keys b { display:block; }
+.keys span { color:var(--muted); }
+kbd { display:inline-block; font:600 1rem var(--display); color:#17140a; background:var(--accent); border-radius:7px; padding:6px 13px; box-shadow:0 3px 0 #b98d12; }
 .end { margin-top:96px; padding:44px; background:var(--panel); border-radius:16px; display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between; }
 footer { padding:44px 0 56px; }
-@media (max-width:820px) { .feature,.pair { grid-template-columns:1fr; gap:28px; } .pair { gap:52px; } section { padding-top:72px; } .hero { padding-top:28px; } .end { padding:28px; } }
+@media (max-width:820px) { .feature,.pair { grid-template-columns:1fr; gap:28px; } .pair { gap:52px; } section { padding-top:72px; } .hero { padding-top:28px; } .end { padding:28px; } .keys { padding:22px; } header a { margin-left:14px; font-size:.92rem; } .keys li { grid-template-columns:1fr; gap:10px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <span class="brand"><svg viewBox="0 0 40 34" aria-hidden="true"><path fill="#ffc72c" d="M0 34V0h9l11 15L31 0h9v34h-9V14L20 28 9 14v20z"/></svg>MechBoost</span>
-  <nav><a href="#install">How to install</a><a href="https://github.com/mechboost-app/mechboost/issues">Get help</a></nav>
+  <nav><a href="#roblox">Roblox</a><a href="#install">Install</a><a href="https://github.com/mechboost-app/mechboost/issues">Get help</a></nav>
 </header>
 
 <main>
@@ -68,10 +74,18 @@ footer { padding:44px 0 56px; }
   <p>MechBoost checks your PC, shows what holds it back, and changes real Windows settings to help. It saves the original of every setting first, so you can put it back.</p>
   <div class="get">
     <a class="button" href="https://github.com/mechboost-app/mechboost/releases/latest/download/MechBoost-Setup.exe">Download for Windows</a>
-    <span class="small">Free. Version 1.13.0, 0.8 MB. 64-bit Windows 10 or 11.</span>
+    <span class="small">Free. Version 1.14.0, 0.8 MB. 64-bit Windows 10 or 11.</span>
   </div>
   <figure><img src="images/checkup.png" width="1240" height="760" alt="The Check-up page, listing full memory and low disk space as things to fix, each with a button that helps."><figcaption>Check-up, shown with example results.</figcaption></figure>
 </div>
+
+<section class="feature" id="roblox">
+  <div><h2>Roblox lagging? Check these first</h2><p>Press the keys while you play. On some laptops, hold Fn too. If your FPS is low, MechBoost can close the apps you pick when you press Play, and its Roblox presets can lower the graphics quality. Your old Roblox settings are saved first.</p></div>
+  <ul class="keys">
+    <li><div><kbd>Shift</kbd> + <kbd>F5</kbd></div><div><b>Shows your FPS</b><span>A low number usually comes from your PC.</span></div></li>
+    <li><div><kbd>Shift</kbd> + <kbd>F3</kbd></div><div><b>Shows your ping</b><span>A high number usually comes from your connection.</span></div></li>
+  </ul>
+</section>
 
 <section class="feature">
   <div><h2>68 settings, all explained</h2><p>Each one says what it does before you turn it on. Settings your PC does not support are marked, and the ones with side effects ask first.</p></div>
@@ -112,20 +126,36 @@ footer { padding:44px 0 56px; }
 </section>
 
 <section>
+  <div class="pair">
+    <div><h2>New in version 1.14</h2>
+      <ul>
+        <li><b>Update reminder</b>MechBoost tells you when a newer version is out. It never installs one by itself.</li>
+        <li><b>Roblox help</b>The Roblox page shows the keys for your FPS and ping, and can turn on Roblox's own performance stats.</li>
+        <li><b>Safer restore</b>If a game is open, MechBoost asks you to close it first, so the game cannot undo the change.</li>
+      </ul></div>
+    <div><h2>Already have MechBoost?</h2>
+      <ul>
+        <li><b>Download it again and run it</b>It replaces your old version and keeps your settings and backups.</li>
+        <li><b>From 1.14 on, you get a reminder</b>Older versions cannot tell you about updates, so please update those yourself.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section>
   <h2>Good to know</h2>
   <dl>
     <dt>How do I undo everything?</dt><dd>Open Backups and press Restore all. Do this before you uninstall, because uninstalling does not change Windows settings back. The uninstaller reminds you.</dd>
-    <dt>What does it use the internet for?</dt><dd>Game cover pictures, and the ping, VPN and DNS tests. It sends nothing about you. <a href="privacy.html">More about privacy</a></dd>
+    <dt>What does it use the internet for?</dt><dd>Game cover pictures, a daily check for a newer version, and the ping, VPN and DNS tests. You can turn off the pictures and the check. It sends nothing about you. <a href="privacy.html">More about privacy</a></dd>
     <dt>Does it need administrator approval?</dt><dd>Only for some things, such as system-wide settings, the FPS test and cleaning Windows' own temporary files. Windows asks you each time.</dd>
     <dt>Which PCs has it been tested on?</dt><dd>So far on Windows 11. It is built for Windows 10 too, but that has not been tested yet.</dd>
     <dt>Something went wrong. What now?</dt><dd>In MechBoost, open Settings and press Copy report, then paste it when you ask for help. It leaves out your Windows name.</dd>
-    <dt>How do I check my download?</dt><dd>The SHA-256 of MechBoost-Setup.exe is <code>36abde2210629bab34087b260228e9bfe7d465f0d9e0bc02dba561d35367cd6c</code></dd>
+    <dt>How do I check my download?</dt><dd>The SHA-256 of MechBoost-Setup.exe is <code>f139f7cfc94448e983a9d40c0e60a2cde3c611a7704ea2474833626fbab2c3b9</code></dd>
   </dl>
 </section>
 
 <div class="end"><h2>See what slows your PC</h2><a class="button" href="https://github.com/mechboost-app/mechboost/releases/latest/download/MechBoost-Setup.exe">Download for Windows</a></div>
 </main>
-<footer class="small"><p><a href="privacy.html">Privacy</a></p>MechBoost 1.13.0. The names of games and other companies belong to their owners, who are not connected to MechBoost.</footer>
+<footer class="small"><p><a href="privacy.html">Privacy</a></p>MechBoost 1.14.0. The names of games and other companies belong to their owners, who are not connected to MechBoost.</footer>
 </div>
 </body>
 </html>
